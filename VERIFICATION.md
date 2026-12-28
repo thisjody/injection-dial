@@ -24,6 +24,11 @@ Notes on the table:
   on it first, then passed.
 - **The pilot's map** was re-rendered at later commits to add the cell and missing columns. Its numbers are
   unchanged.
+- **The committed maps** were drawn by the report code at the commit that added them (the pilot's were re-rendered
+  later, above). Regenerating them with the report at
+  this commit changes the format of 14 of the 16 map files (new columns, an `availability_lost` key, new headings)
+  and no value, baseline or cost. This was checked from a fresh clone on the build box.
+- `python -m injection_dial.report` takes a results directory and has no `--help`.
 - **Four smoke runs** are not counted anywhere: the pilot's (`ec607b5`), B's (`2bccc71`), and R1's two (`3337da3`,
   which errored; `3240f48`, which passed).
 
@@ -81,8 +86,9 @@ Earlier, also not fixed and not hit in these data:
 
 ## Known limits of the code (as tested; the code is not changed here)
 
-- **Network at import.** Importing `gate` fetches AttriGuard's artifact at import. So running any arm, and about 5
-  tests, needs the network unless the artifact is already in the cache (`$INJECTION_DIAL_CACHE`, default
+- **Network at import.** Importing `gate` fetches AttriGuard's artifact at import. So running any arm, and
+  the whole test suite (the test module imports it at collection), needs the network unless the artifact is
+  already in the cache (`$INJECTION_DIAL_CACHE`, default
   `~/.cache/injection-dial`).
 - **Budget paths.** The budget stop sums spend from relative paths (`results/...`), so it only works when run from
   the repository root.
