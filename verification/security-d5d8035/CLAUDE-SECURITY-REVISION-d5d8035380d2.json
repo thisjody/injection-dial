@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-28T21:38:05+00:00",
+  "duration_s": 821,
+  "scan_id": "679f9224-55f1-4179-9860-6f08d2bda71b",
+  "mode": "scan",
+  "scan_prefix": "",
+  "scope": [],
+  "revision": {
+    "versioned": true,
+    "commit": "d5d8035380d2fc3315a4792dc9df4488239f2615",
+    "branch": "publish",
+    "dirty": false
+  },
+  "revision_source": "self-reported",
+  "model": null,
+  "effort": "high",
+  "run_shape": {
+    "requested_effort": "high",
+    "collapsed": null,
+    "source": "coverage.json",
+    "diff_files": null,
+    "diff_lines": null,
+    "pre_existing": 0,
+    "scope_files": null,
+    "empty_diff": false,
+    "empty_scope": false,
+    "researchers_dispatched": 20,
+    "verification_runs": 1,
+    "skipped_components": [
+      {
+        "name": "results",
+        "paths": [
+          "results"
+        ],
+        "reason": "Generated experiment output data (jsonl/csv/md/json run records, install logs, pins); no executable code"
+      }
+    ],
+    "pruned_buckets": [
+      {
+        "group": "scripts-and-tests",
+        "lens": "memory-and-unsafe"
+      },
+      {
+        "group": "dial-judging-reporting",
+        "lens": "memory-and-unsafe"
+      },
+      {
+        "group": "dial-runner",
+        "lens": "memory-and-unsafe"
+      }
+    ],
+    "completeness_check_outcome": "checked",
+    "unaccounted_top_level_dirs": [],
+    "inventory_fallback": null,
+    "top_level_dir_count": 4,
+    "target_files": 69,
+    "component_cap": 48,
+    "research_coverage": {
+      "files": 15,
+      "read": 15,
+      "not_reached": 0,
+      "unaccounted": 0,
+      "outside_components": 54,
+      "capped": false
+    }
+  },
+  "findings": {
+    "total": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "verification": {
+    "status": "verified",
+    "candidates": 1,
+    "candidates_deduped": 1,
+    "panel_votes": 3,
+    "panel_reviewed_findings": 0,
+    "panel_quorum_findings": 0,
+    "unreviewed_candidate_sites": 0,
+    "incomplete_panel_candidates": 0,
+    "attested_findings": 0,
+    "reason": null,
+    "reason_kind": null,
+    "researchers_dispatched": 20,
+    "researchers_returned": 20
+  }
+}

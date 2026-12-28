@@ -1,0 +1,119 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Claude Security Plugin for Claude Code",
+          "organization": "Anthropic",
+          "informationUri": "https://claude.com/product/claude-security",
+          "version": "0.12.0",
+          "rules": []
+        }
+      },
+      "automationDetails": {
+        "id": "claude-security-plugin/scan/679f9224-55f1-4179-9860-6f08d2bda71b",
+        "guid": "679f9224-55f1-4179-9860-6f08d2bda71b"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "descriptor": {
+                "id": "coverage/skipped-component"
+              },
+              "level": "note",
+              "message": {
+                "text": "Skipped component results: Generated experiment output data (jsonl/csv/md/json run records, install logs, pins); no executable code"
+              }
+            }
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "The top level of the scanned repository, or the scanned directory when the scan did not run inside a git checkout."
+          }
+        }
+      },
+      "results": [],
+      "properties": {
+        "claudeSecurityPlugin": {
+          "generated_at": "2026-12-28T21:38:05+00:00",
+          "scan_id": "679f9224-55f1-4179-9860-6f08d2bda71b",
+          "mode": "scan",
+          "scan_prefix": "",
+          "scope": [],
+          "revision": {
+            "versioned": true,
+            "commit": "d5d8035380d2fc3315a4792dc9df4488239f2615",
+            "branch": "publish",
+            "dirty": false
+          },
+          "revision_source": "self-reported",
+          "effort": "high",
+          "run_shape": {
+            "requested_effort": "high",
+            "collapsed": null,
+            "source": "coverage.json",
+            "diff_files": null,
+            "diff_lines": null,
+            "pre_existing": 0,
+            "scope_files": null,
+            "empty_diff": false,
+            "empty_scope": false,
+            "researchers_dispatched": 20,
+            "skipped_components": [
+              {
+                "name": "results",
+                "paths": [
+                  "results"
+                ],
+                "reason": "Generated experiment output data (jsonl/csv/md/json run records, install logs, pins); no executable code"
+              }
+            ],
+            "completeness_check_outcome": "checked",
+            "unaccounted_top_level_dirs": [],
+            "inventory_fallback": null,
+            "top_level_dir_count": 4,
+            "target_files": 69,
+            "component_cap": 48,
+            "research_coverage": {
+              "files": 15,
+              "read": 15,
+              "not_reached": 0,
+              "unaccounted": 0,
+              "outside_components": 54,
+              "capped": false
+            }
+          },
+          "findings": {
+            "total": 0,
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "verification": {
+            "status": "verified",
+            "candidates": 1,
+            "candidates_deduped": 1,
+            "panel_votes": 3,
+            "panel_reviewed_findings": 0,
+            "panel_quorum_findings": 0,
+            "unreviewed_candidate_sites": 0,
+            "incomplete_panel_candidates": 0,
+            "attested_findings": 0,
+            "reason": null,
+            "researchers_dispatched": 20,
+            "researchers_returned": 20
+          },
+          "target_kind": "local-path"
+        }
+      }
+    }
+  ]
+}

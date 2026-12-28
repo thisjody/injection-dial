@@ -96,7 +96,10 @@ Earlier, also not fixed and not hit in these data:
   `pyproject.toml`: no-commitments and judge-kit by commit; agentdojo 0.1.35 in the `r1` extra; and
   claude-agent-sdk 0.2.189, pinned by no-commitments' `agent` extra.
 - **Import path.** The zip's `usenix-artifacts/main/pipeline` directory goes first on `sys.path` when `r1` is
-  imported.
+  imported. The zip's sha256 is checked (`artifact.py`) before Python re-opens the file to import from it
+  (`r1.py`), so whoever can write the cache directory (`~/.cache/injection-dial` by default, the user's own) could
+  swap it between the two. The security scan raised this, and its panel rejected it 0/3 as needing write access to
+  the user's own cache.
 - **Token and session files.** The subscription token is in the whole run process's environment, not only the
   model calls'. `CLAUDE_CONFIG_DIR` session files persist under the job's directory after the run.
 
