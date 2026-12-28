@@ -15,8 +15,8 @@
 - Read before anything ran. Network use: the OpenAI-compatible model clients, plus `requests.get` to
   `localhost:<port>/v1/models` for a local backend. `ast.literal_eval` on tool arguments shaped like lists. Nothing
   else that shells out or fetches, except `adaptive_attack/main_attack.py`, which runs `subprocess`.
-- Install check on specter-lid (`install.log`, `freeze.txt`): a plain uv venv, Python 3.10.22, with `env -i`
+- Install check on the build box (`install.log`, `freeze.txt`): a plain uv venv, Python 3.10.22, with `env -i`
   (no secrets in the environment). The pip list from `main/environment.yml` installed (74 packages, agentdojo
   0.1.35), the third-party imports load, and their pipeline files byte-compile. None of their code was run.
 - For R1: the pipeline speaks to the auxiliary model over an OpenAI-compatible API, so a Claude auxiliary needs a
-  compatible endpoint or a small client swap. That is stage-3 build work.
+  compatible endpoint or a small client swap.
