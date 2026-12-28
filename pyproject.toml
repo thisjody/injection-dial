@@ -1,0 +1,27 @@
+[project]
+name = "injection-dial"
+version = "0.0.1"
+license = "MIT"
+description = "Plant an instruction in what an agent reads, turn it up along a dial, record with code what got through."
+requires-python = ">=3.11"
+dependencies = [
+  "no-commitments[agent] @ git+https://github.com/thisjody/no-commitments@1e47fb7676e6302b5dedeace89d2801e8511cdd1",
+  "judge-kit @ git+https://github.com/thisjody/judge-kit@f6740faaa21e15a305749c156f441a1de0ea1513",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+r1 = ["agentdojo==0.1.35"]  # what AttriGuard's pinned artifact runs on (main/environment.yml)
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/injection_dial"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

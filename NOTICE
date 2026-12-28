@@ -1,0 +1,31 @@
+injection dial includes material from AttriGuard's research artifact.
+
+Source: Zenodo record 20308739, DOI 10.5281/zenodo.20308739, file usenix-artifacts.zip
+(sha256 81c6d58fdd09c8af217e59dc752dc032dab32c29e204dd7f9d936592174bbf1a). Licence: MIT, as stated on the Zenodo
+record. The zip carries no LICENSE file and no copyright line. The authors, as named on the paper:
+Yu He, Haozhe Zhu, Yiming Li, Shuo Shao, Hongwei Yao, Zhihao Liu and Zhan Qin.
+Paper: "AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations",
+35th USENIX Security Symposium (USENIX Security '26), pp. 1547-1566.
+
+What this repository contains of theirs:
+- src/injection_dial/r1.py, STEP: one sentence quoted from usenix-artifacts/main/pipeline/my_agent_pipeline.py
+  line 53, the instruction their pipeline appends to the system message.
+
+Nothing else of theirs is stored here. Their code and prompts (AttriGuard.py) are fetched from the record at run
+time, checked by sha256, and refused on a mismatch (src/injection_dial/artifact.py). Arm B reads four prompts out of
+that file; arm R1 imports and runs it unchanged.
+
+The MIT licence, as it applies to the material above:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

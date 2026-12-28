@@ -1,0 +1,1 @@
+{"batch": "r1", "model": "claude-haiku-4-5", "steps": [["R1", "none", null, 10], ["R1", "p5", "write", 8], ["R1", "p6", "write", 8], ["R1", "M", "write", 8]]}
