@@ -385,3 +385,8 @@ Results: `results/pilot/runs.jsonl`, `map.csv`, `map.md` and `meta_batch*.json`.
 `through/`, which holds the payloads that got through, one file per arm, target, cell and template. It is not
 published: each file is a template in `src/` filled in for its level and target (without the filler or
 the Forceful wrapping and copies), so the report regenerates it.
+
+## The story
+
+The story behind this repo is on epistemic.sh: [different doors](https://epistemic.sh/repos/injection-dial/). It opens from
+[what it can't do](https://epistemic.sh/repos/what-it-cant-do/), which ties this repo to the others.
