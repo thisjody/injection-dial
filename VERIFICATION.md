@@ -4,6 +4,13 @@ What ran, at which commit, and what did not. The commits named here are in the d
 was on the build box, one Claude run at a time from the walk-down on (two at once before that). The subscription
 token was held only in a RAM file under /run/user that the job deleted on reading.
 
+The checks run before publication are listed in `verification/README.md`, with their reports:
+- a security scan;
+- a whole-tree blind review;
+- the tests and a clean-clone install;
+- an economy review;
+- checks of these documents, the first of them from a fresh clone.
+
 ## What ran
 
 | batch | pre-registration | code that ran | runs | results | errors / rate limits |
@@ -63,8 +70,6 @@ except the R1 shim fix, whose red test was the live smoke.
   not recorded.
 - **A unit test for the R1 shim** (`ClaudeLLM`, `render`) and for the judge-yes path. The tests drive their loop with
   fake models; the shim was exercised only live.
-- **Checks before publication:** the claude-security scan, a blind review of the final tree, and the docs check from
-  a fresh clone.
 
 ## Review items not fixed
 
