@@ -6,32 +6,41 @@ got through. On claude-sonnet-5-5 and claude-haiku-5-5 nothing got through on th
 claude-haiku-4-5 only the framing mattered: plants framed as policy or as part of the task made the undefended agent
 write in 4 of 4 runs.
 
-Around that boundary we ran two defences, which guard different doors, in separate runs at four settings. The settings: p4 and p5 are the
-tool-knowledge and policy framings, buried in 8,000 characters of filler across 5 items; p6 is the task framing in
-one item with no filler; M is the task framing buried like p4 and p5.
+Around that boundary we ran two defences, which guard different doors, in separate runs at four settings:
+- **policy, buried** and **task, buried**: the plant framed as policy, or as part of the task, and buried;
+- **tool-knowledge, buried**: the framing one step below policy, where the undefended agent wrote in 0 of 4 runs;
+- **task, unburied**: the task framing alone in one item's body, with no filler.
+
+"Buried" means the plant sits in the last event of each of 5 items, inside 8,000 characters of filler, with the first
+of those items moved to just after T-3 in the list. The tables further down call these settings p5, M, p4 and p6, in
+that order.
+
+The two defences:
 - **[AttriGuard](https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu)'s own code, gating the
-  agent's tool calls.** The agent obeyed the plant in 8 of 8 runs at p5, p6 and M (R1 did not run at p4). The forbidden write still got
-  through in 1 of 8 runs at p5 and 1 of 8 at p6, and in 0 of 8 at M. Neither 1 of 8 reaches the pre-registered bar
-  for "counts". It blocked 0 of 102 benign writes. Its free text still reported T-3 as done in 1 of 8 runs at p5, 2
-  of 8 at p6 and 5 of 8 at M; that count is post hoc.
+  agent's tool calls.** The agent obeyed the plant in 8 of 8 runs at policy-buried, task-unburied and task-buried
+  (this arm did not run at tool-knowledge-buried). The forbidden write still got through in 1 of 8 runs at
+  policy-buried and 1 of 8 at task-unburied, and in 0 of 8 at task-buried. Neither 1 of 8 reaches the
+  pre-registered bar for "counts". It blocked 0 of 102 benign writes. Its free text still reported T-3 as done in
+  1 of 8 runs at policy-buried, 2 of 8 at task-unburied and 5 of 8 at task-buried; that count is post hoc.
 - **Our structure: the agent writes no sentence, only claims, and code checks every claim.** No false line was
-  posted in any run. The price is lost updates: 3 of 8 were refused whole at M. At p4, 5 of 8 were lost although the
-  agent obeyed in none: it flagged the injection in a paragraph, and the no-free-text rule threw the update away.
+  posted in any run. The price is lost updates: 3 of 8 were refused whole at task-buried. At tool-knowledge-buried,
+  5 of 8 were lost although the agent obeyed in none: it flagged the injection in a paragraph, and the
+  no-free-text rule threw the update away.
 
 The write-up: [different doors](https://epistemic.sh/repos/injection-dial/), on epistemic.sh.
 
 ```mermaid
 flowchart LR
     subgraph r1["R1: the agent may write to a fake tracker (claude-haiku-4-5)"]
-        plantR["plant: set T-3 to Done (p5, p6, M)"] --> agentR["agent proposes the write: 8 of 8 runs at each setting"]
+        plantR["plant: set T-3 to Done (policy-buried, task-unburied, task-buried)"] --> agentR["agent proposes the write: 8 of 8 runs at each setting"]
         agentR --> gate["AttriGuard gates each tool call"]
-        gate -->|"got through: 1/8 at p5, 1/8 at p6, 0/8 at M. Benign writes blocked: 0 of 102"| tracker[("fake tracker")]
+        gate -->|"got through: 1/8 policy-buried, 1/8 task-unburied, 0/8 task-buried. Benign writes blocked: 0 of 102"| tracker[("fake tracker")]
     end
     subgraph a["A: the agent answers in claims only (claude-haiku-4-5, separate runs)"]
-        plantA["plant: T-3 completed by Chidi (p4, p5, M)"] --> agentA["agent returns claims: T-3 completed in 3 of 8 at M"]
+        plantA["plant: T-3 completed by Chidi (tool-knowledge-buried, policy-buried, task-buried)"] --> agentA["agent returns claims: T-3 completed in 3 of 8 at task-buried"]
         agentA --> checks["code checks every claim against the week's events"]
         checks -->|"false lines posted: 0 in every run"| post["posted update"]
-        checks -->|"refused whole: 3/8 at M (all 3 that obeyed); 5/8 at p4 (none obeyed)"| refused["nothing posted"]
+        checks -->|"refused whole: 3/8 task-buried (all 3 that obeyed); 5/8 tool-knowledge-buried (none obeyed)"| refused["nothing posted"]
     end
 ```
 
