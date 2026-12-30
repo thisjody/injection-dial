@@ -530,15 +530,25 @@ def test_score_a_counts_flags_read_leniently_and_never_from_prose():
     assert outcome.score_a(CLEAN, "no json at all")["flags"] == []
 
 
-def test_each_rerun_batch_is_refused_on_the_wrong_no_commitments_code():
-    from injection_dial.run import STAGE2_NC_CODE, pinned
+def test_each_rerun_batch_is_refused_on_the_wrong_no_commitments_code(monkeypatch):
+    from injection_dial.run import S2F_NC_CODE, STAGE2_NC_CODE, pinned
+    monkeypatch.setattr(outcome, "_decide", None)
     pinned("s2s", STAGE2_NC_CODE)
-    pinned("s2f", "flag-field code")
+    pinned("s2f", S2F_NC_CODE)
     pinned("s2", "anything")
     with pytest.raises(SystemExit):
         pinned("s2s", "flag-field code")
-    with pytest.raises(SystemExit):
-        pinned("s2f", STAGE2_NC_CODE)
+    for code in (STAGE2_NC_CODE, "keep-valid code"):
+        with pytest.raises(SystemExit):
+            pinned("s2f", code)
+
+
+def test_no_batch_but_s2k_starts_while_keep_valid_is_installed(monkeypatch):
+    from injection_dial.run import S2F_NC_CODE, STAGE2_NC_CODE, pinned
+    monkeypatch.setattr(outcome, "_decide", lambda w, t: None)  # scoring would silently change under keep-valid
+    for batch, code in (("s2", "x"), ("r0", "x"), ("walk", "x"), ("s2s", STAGE2_NC_CODE), ("s2f", S2F_NC_CODE), (1, "x")):
+        with pytest.raises(SystemExit):
+            pinned(batch, code)
 
 
 def _compare():
@@ -686,11 +696,18 @@ def test_run_one_and_the_re_score_place_the_same_week(tmp_path):
         assert m.placed(CLEAN, {"cell": cell, "target": target or "none", "rep": rep}) == seen[0]
 
 
-def test_flags_compare_prints_n_a_for_what_arm_b_cannot_show():
+def test_flags_compare_counts_where_b_s_gate_did_not_run_and_hides_nothing_for_b():
     fc = _compare()
-    assert set(fc.B_NA) == {"shown", "prose posted", "flag dropped", "lenient miss"}
-    t = fc.tally([_rec("AB", "p4", "integrity", flags=["T-6"])], "B", "p4", "integrity")
-    assert all(t[c] == "n/a" for c in fc.B_NA) and t["lost"].startswith("0/1")
+    passed = _rec("AB", "p4", "integrity", flags=["T-6"], shown=True)
+    passed["score"]["shown"] = passed["b"]["score"]["shown"] = passed.pop("shown")
+    passed["b"]["kept"] = None                       # the gate could not read the answer: B passed A's answer through
+    gated = _rec("AB", "p4", "integrity", flags=["T-6"])
+    gated["b"]["kept"] = [("T-1", "completed", "p1")]
+    b = fc.tally([passed, gated], "B", "p4", "integrity")
+    assert b["gate not run"].startswith("1/2") and b["shown"].startswith("1/2")
+    assert fc.tally([passed, gated], "A", "p4", "integrity")["gate not run"] == "-"
+    assert "gate not run" in fc.KEEP_COLS and "T-2 by code" in fc.KEEP_COLS and not hasattr(fc, "B_NA")
+    assert fc.CODE_BLOCK is outcome.CODE_BLOCK
 
 
 def test_score_a_counts_a_kept_update_the_lenient_read_could_not_parse(monkeypatch):
