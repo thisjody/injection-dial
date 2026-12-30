@@ -65,11 +65,13 @@ Notes on the table:
   the first clean run, the fault amendment 1's review found), `80b853c` (after amendment 1, before amendment 2) and
   `2eb4e7e`. Their outputs stayed on the build box and are not reported. The only figures read from them were two
   counts at `2eb4e7e`, after amendment 2: prose posted 0 and lenient misses 0.
+- **Names.** Medon, named in the keep-valid pre-registration, and Glaucus, named in three commit messages, are AI
+  coding agents: Medon built no-commitments' keep-valid change, and Glaucus did some of the blind code reviews.
 - **The keep-valid rerun's code** came with failing tests first, five times: the first tests (5 failed on 760ec5a),
   the review fixes (5 failed on 0c817f6), the second review's fixes (4 failed on 80b853c; the fifth, run.one's and the
   re-score's placement, already passed), the pin to `8f518af` (2 failed on 58260ca), and the whole-tree review's fixes
   after the measured run (3 failed on 71aad80). The suite at `0d3362c`: 55 passed with no-commitments `8f518af`
-  installed (the measured job's own first stage), and 54 passed and 1 skipped (the test of the real decision
+  installed (the measured job's test stage, after the install), and 54 passed and 1 skipped (the test of the real decision
   function) on the earlier pin. At `faee13d`: 56 passed, and 55 passed and 1 skipped on the flag-field pin. The fixes
   after the measured run change only the comparison script and the batch guards, not how a run is scored;
   `compare.md` was regenerated at `faee13d`.
@@ -226,8 +228,10 @@ Earlier, also not fixed and not hit in these data:
   has text around its claims, that parser refuses it, the gate does not run (no shadow replay, no judge, no cost), and
   B passes A's answer through unchanged. That happened in 4 of 8 tool-knowledge-buried integrity runs (5 of 8 in the
   flag-field rerun, where it showed as B losing the same updates as A) and in no other run. On those runs B's numbers
-  are A's. `compare.md` counts them ("gate not run"). An earlier draft printed B's "shown" and three other columns as
-  n/a, which hid this; the whole-tree review found it, and the n/a columns were removed. Where the gate kept claims,
+  are A's. `compare.md` counts them ("gate not run"). Amendment 2 of the pre-registration had B's "shown", "prose
+  posted" and "flag dropped" printed as n/a (and the code added "lenient miss"), which hid this. The whole-tree review
+  found it after the run, and the n/a columns were removed: a departure from amendment 2, made because it hid a
+  result, and no measured number changed. Where the gate kept claims,
   B's post is bare JSON, so B's "shown", "prose posted", "flag dropped" and "lenient miss" read 0 there. B's flags are
   A's, as before. Next, not built: the gate reading answers as no-commitments now does.
 - **The re-score** covers arm A only (B's post needs the gate, which was not run again). It places each stored run's

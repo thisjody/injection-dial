@@ -323,7 +323,8 @@ scored again on the new code, with no model, to separate what the code change do
 changes when the agent runs again. That re-score is labelled as such and is not a measured result.
 
 Departures from the flag-field rerun, as the pre-registration requires: the no-commitments code (its fingerprint
-changes, because the code hash now covers the decision function; the prompt and tools are the same); arms A and B
+changes: agent fingerprint `e4bfebd2…` to `2e349d9b…`, code hash `4ff7ce00…` to `c840d785…`, since the files the
+hash covers changed and it now covers the decision function too; the prompt and tools are the same); arms A and B
 are both scored through the new decision function; the outcomes "shown", "prose posted", "code-added line", "flag
 dropped" and "lenient miss" are new; and the batch had its own $6 budget stop.
 
@@ -595,10 +596,12 @@ made no run. The pre-registrations above are unchanged.
 
 The keep-valid rerun's batch, outcomes, re-score and departures are in
 [PREREG-2026-12-30-keep-valid.md](PREREG-2026-12-30-keep-valid.md). It was committed before that rerun's first measured
-run, with two amendments, also committed before any measured or re-scored run, after blind reviews of the scoring
-code found definitions that could not be computed as written. Each amendment says what it changed and why. Trial
-re-scores, run on an earlier no-commitments candidate to check the code against it, are not reported; VERIFICATION.md
-says when they ran and what was read from them. The pre-registrations above are unchanged.
+run, with two amendments, also committed before any measured run and before the reported re-score, after blind
+reviews of the scoring code found definitions that could not be computed as written. Each amendment says what it
+changed and why. Trial re-scores, run on an earlier no-commitments candidate to check the code against it, ran before
+each amendment and are not reported; VERIFICATION.md says when they ran and what was read from them. One rule of
+amendment 2 was undone after the run: it printed three of arm B's columns as "n/a", which hid that B's gate did not
+run on 4 of the runs (see "Arm B is not a measurement of the gate" above). The pre-registrations above are unchanged.
 
 ## What was not checked
 
@@ -626,7 +629,7 @@ only on claude-haiku-4-5. [VERIFICATION.md](VERIFICATION.md) has the full list. 
   the plant beside it. Whether a person reads that warning, or acts on it, is not measured. Next, not built: a study
   with people approving these updates.
 - **The keep-valid rerun is one more run of the same cells.** It used claude-haiku-4-5, one week and stage 2's three
-  settings, as the flag-field rerun did.
+  settings, as the flag-field rerun did. Next, not built: the same rerun on other models, weeks and settings.
 - **Arm B's gate did not run on 4 of 8 tool-knowledge-buried runs** (above). B's numbers there are A's. Next, not
   built: the gate reading answers as no-commitments does.
 - **The dial's own reading of flags is lenient**, as in the flag-field rerun: it takes the answer from its first "{" to
