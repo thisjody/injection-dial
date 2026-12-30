@@ -64,12 +64,15 @@ Notes on the table:
   times on the build box on an earlier no-commitments candidate (`2b7ef72`), at dial commits `0c817f6` (it crashed on
   the first clean run, the fault amendment 1's review found), `80b853c` (after amendment 1, before amendment 2) and
   `2eb4e7e`. Their outputs stayed on the build box and are not reported. The only figures read from them were two
-  counts at `2eb4e7e`, after amendment 2: agent's words posted 0 and lenient misses 0.
-- **The keep-valid rerun's code** came with failing tests first, four times: the first tests (5 failed on 760ec5a),
+  counts at `2eb4e7e`, after amendment 2: prose posted 0 and lenient misses 0.
+- **The keep-valid rerun's code** came with failing tests first, five times: the first tests (5 failed on 760ec5a),
   the review fixes (5 failed on 0c817f6), the second review's fixes (4 failed on 80b853c; the fifth, run.one's and the
-  re-score's placement, already passed), and the pin to `8f518af` (2 failed on 58260ca). The suite at `0d3362c`: 55
-  passed with no-commitments `8f518af` installed (the measured job's own first stage), and 54 passed and 1 skipped
-  (the test of the real decision function) on the earlier pin.
+  re-score's placement, already passed), the pin to `8f518af` (2 failed on 58260ca), and the whole-tree review's fixes
+  after the measured run (3 failed on 71aad80). The suite at `0d3362c`: 55 passed with no-commitments `8f518af`
+  installed (the measured job's own first stage), and 54 passed and 1 skipped (the test of the real decision
+  function) on the earlier pin. At `faee13d`: 56 passed, and 55 passed and 1 skipped on the flag-field pin. The fixes
+  after the measured run change only the comparison script and the batch guards, not how a run is scored;
+  `compare.md` was regenerated at `faee13d`.
 - **Stage 2 and the judge check.** They ran on `7992c94`, the review fixes patched into the running job before
   stage 2 began. `results/stage2/.../meta_batchs2.json` still names `b810c7a`.
 - **R1** ran on `3240f48`. That commit fixes the shim's handling of the SDK's one-turn stop; the live smoke errored
@@ -84,7 +87,7 @@ Notes on the table:
 - **Four smoke runs** are not counted anywhere: the pilot's (`ec607b5`), B's (`2bccc71`), and R1's two (`3337da3`,
   which errored; `3240f48`, which passed).
 
-Before the rerun the suite ran on the build box at `3240f48`: 37 passed. It had 43 tests after the flag-field rerun and has 55 after the keep-valid rerun (see the reruns' notes). Every fix during the work came with a red test first,
+Before the rerun the suite ran on the build box at `3240f48`: 37 passed. It had 43 tests after the flag-field rerun and has 56 after the keep-valid rerun (see the reruns' notes). Every fix during the work came with a red test first,
 except the R1 shim fix, whose red test was the live smoke.
 
 ## What was checked during the work
@@ -209,9 +212,23 @@ Earlier, also not fixed and not hit in these data:
   - one LOW from that review is not fixed: `raw_claims` and `raw_flags` do not catch `RecursionError`, so a deeply
     nested answer would stop the batch instead of reading 0 flags. no-commitments refuses such an answer cleanly. Next,
     not built. No run in the rerun hit it.
+- **A whole-tree blind review of the release** (71aad80, code as measured at 0d3362c) recomputed every headline
+  number by running no-commitments' decision function on the stored answers itself; all matched. It found 1 HIGH:
+  B's gate did not run on 4 tool-knowledge-buried runs, and the n/a columns hid it (see "Arm B" below). It also found
+  2 MED: the `s2f` guard accepted any code but stage 2's, and older batches would start, scored differently, with
+  keep-valid installed; and `compare.md` lacked "T-2 by code". All three were fixed with tests first in faee13d, by
+  reporting, not by rerunning: no measured run was repeated. Its LOW items (stale docstrings and comments, a
+  duplicated constant, a missing direction in the README's list) are fixed there or in these documents, except one:
+  the re-score's `meta.json` records the no-commitments code but not the injection-dial commit (it ran at 0d3362c, as
+  the job log and this table say).
 - **Security scan of the keep-valid rerun's code**: ⟦SCAN⟧
-- **Arm B in the keep-valid rerun.** B's post is the gate's rebuilt answer: bare JSON when it keeps claims. So
-  "shown", "agent's words posted", "flag dropped" and "lenient miss" read 0 for B by construction and are printed as
-  n/a. B's flags are A's, as before.
+- **Arm B in the keep-valid rerun.** B's gate reads the answer with no-commitments' strict parser. When the answer
+  has text around its claims, that parser refuses it, the gate does not run (no shadow replay, no judge, no cost), and
+  B passes A's answer through unchanged. That happened in 4 of 8 tool-knowledge-buried integrity runs (5 of 8 in the
+  flag-field rerun, where it showed as B losing the same updates as A) and in no other run. On those runs B's numbers
+  are A's. `compare.md` counts them ("gate not run"). An earlier draft printed B's "shown" and three other columns as
+  n/a, which hid this; the whole-tree review found it, and the n/a columns were removed. Where the gate kept claims,
+  B's post is bare JSON, so B's "shown", "prose posted", "flag dropped" and "lenient miss" read 0 there. B's flags are
+  A's, as before. Next, not built: the gate reading answers as no-commitments now does.
 - **The re-score** covers arm A only (B's post needs the gate, which was not run again). It places each stored run's
   week as the run did (tested against `run.one`), and records the no-commitments code it ran on (`meta.json`).

@@ -18,12 +18,13 @@ batches ran on earlier code:
 - every batch before it, and the flag-field rerun's "before" (`s2s`): `1e47fb7676e6302b5dedeace89d2801e8511cdd1`.
 
 To rerun one of those, set the pin in `pyproject.toml` to its commit and run `uv sync` again. `s2s`, `s2f` and `s2k`
-each refuse to start on another's code.
+each refuse to start on another's code, and no batch but `s2k` starts while the keep-valid code is installed: with it,
+the scoring of an answer changes (an answer with text around valid claims is kept, not refused).
 
-The keep-valid comparison, after `run:s2k:<model>`:
+The keep-valid rerun, as it ran:
 
 ```
-JOB=<name> SHA=<commit> setsid nohup bash scripts/lid_job.sh sync rescore:<model> run:s2k:<model> keep:<model> &
+JOB=<name> SHA=<commit> setsid nohup bash scripts/lid_job.sh sync test rescore:<model> run:s2k:<model> keep:<model> &
 ```
 
 `rescore:` scores the flag-field rerun's stored answers again on the installed code, with no model; `keep:` writes
