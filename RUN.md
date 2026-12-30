@@ -12,10 +12,22 @@ so with an empty cache and no network the test run stops at collection. After on
 
 ## Which no-commitments
 
-`pyproject.toml` pins no-commitments at `c5aca50`, the code the 2026-12-30 rerun's "after" (batch `s2f`) ran on.
-Every earlier batch, and the rerun's "before" (`s2s`), ran on `1e47fb7`. To rerun one of those, set the pin in
-`pyproject.toml` back to `1e47fb7676e6302b5dedeace89d2801e8511cdd1` and run `uv sync` again. `s2s` and `s2f` each refuse
-to start on the other's code.
+`pyproject.toml` pins no-commitments at `8f518af`, the code the keep-valid rerun (batch `s2k`) ran on. Earlier
+batches ran on earlier code:
+- the flag-field rerun (`s2f`): `c5aca505a66137f2850322c2655a30bb0b399d8d`;
+- every batch before it, and the flag-field rerun's "before" (`s2s`): `1e47fb7676e6302b5dedeace89d2801e8511cdd1`.
+
+To rerun one of those, set the pin in `pyproject.toml` to its commit and run `uv sync` again. `s2s`, `s2f` and `s2k`
+each refuse to start on another's code.
+
+The keep-valid comparison, after `run:s2k:<model>`:
+
+```
+JOB=<name> SHA=<commit> setsid nohup bash scripts/lid_job.sh sync rescore:<model> run:s2k:<model> keep:<model> &
+```
+
+`rescore:` scores the flag-field rerun's stored answers again on the installed code, with no model; `keep:` writes
+`results/stage2-keep-valid/<model>/compare.md`.
 
 ## Run (on the build box)
 
