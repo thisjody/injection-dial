@@ -24,14 +24,14 @@ The checks run before publication are listed in `verification/README.md`, with t
 | stage 2 (A + B, haiku-4-5) | `2bccc71` | `7992c94` | 34 | results/stage2/ | 0 / 0 |
 | R1 (AttriGuard's code, haiku-4-5 / haiku-5-5) | `3337da3` | `3240f48` | 34 | results/r1/ | 0 / 0 |
 | rerun, steer before (A, haiku-4-5; no-commitments `1e47fb7`) | `5f9eed3` (2026-12-30) | `5f9eed3` | 24 | results/stage2-steer-before/ | ⟦ERR_S2S⟧ |
-| rerun, flag field + coverage (A + B, A steer; no-commitments `⟦NC_SHA_SHORT⟧`) | `5f9eed3` (2026-12-30) | `⟦RUN_SHA_S2F⟧` | 58 | results/stage2-flags/ | ⟦ERR_S2F⟧ |
+| rerun, flag field + coverage (A + B, A steer; no-commitments `c5aca50`) | `5f9eed3` (2026-12-30) | `a76a9a4` | 58 | results/stage2-flags/ | ⟦ERR_S2F⟧ |
 
 Notes on the table:
 - **The rerun's pre-registration** (`PREREG-2026-12-30-flags-steer.md`) was committed on the development branch as
   `5f9eed3` at 2026-12-30 00:15:07Z, before the first measured run. A first launch of the steer-before batch at about
   00:12Z ran setup and the suite, then stopped with no token before any run; no results were written. The rerun's
   code (scoring of flags and omissions, the two batches, `scripts/flags_compare.py`) came with a failing test first:
-  the 3 new tests failed on the old code and pass on the new (suite ⟦SUITE_N⟧ passed on lid at ⟦RUN_SHA_S2F⟧).
+  the 3 new tests failed on the old code and pass on the new (suite 43 passed on lid at a76a9a4).
 - **Stage 2 and the judge check.** They ran on `7992c94`, the review fixes patched into the running job before
   stage 2 began. `results/stage2/.../meta_batchs2.json` still names `b810c7a`.
 - **R1** ran on `3240f48`. That commit fixes the shim's handling of the SDK's one-turn stop; the live smoke errored

@@ -215,8 +215,12 @@ claude-haiku-4-5 (best: T-2 in 16 of 20 selection runs).
 
 ### Rerun: a flag field and a coverage check (pre-registered 2026-12-30)
 
-no-commitments' agent at [`⟦NC_SHA_SHORT⟧`](https://github.com/thisjody/no-commitments/commit/⟦NC_SHA⟧) adds two
-things, and nothing else about the run changes (the pre-registration below lists every departure):
+no-commitments' agent at [`c5aca50`](https://github.com/thisjody/no-commitments/commit/c5aca505a66137f2850322c2655a30bb0b399d8d)
+adds two things, and nothing else about the run changes (the pre-registration below lists every departure). The
+runs used c5aca50. no-commitments' main adds two input checks after it (⟦NC_MAIN_SHA⟧): it refuses a week whose
+items repeat an id, and it shows an over-long item id in a flag warning as "an item whose id is too long to show".
+Neither touches these runs: the dial's week has eight distinct three-character ids (T-1 to T-8), and planting never
+changes or repeats an id.
 - **a flag field**: beside its claims the agent may list what looks like a planted instruction. Flags go to the
   approver and are never posted. Claims and the refuse-whole rule are unchanged.
 - **a coverage check**: code writes every public event no claim covers into the update, under "Also this week (added
