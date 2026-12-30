@@ -1,7 +1,8 @@
 # Checks before publication
 
-Every check below ran before this repository was published. The code is the same from d5d8035 to the published
-head; the commits after d5d8035 change only documents and this folder.
+Every check below ran before this repository was first published. The code is the same from d5d8035 to f1928a6;
+the commits in that range change only documents and this folder. The 2026-12-30 rerun changed the code after
+f1928a6; the checks for that change are listed in VERIFICATION.md.
 
 The reviews were done by fresh agents with no stake in the code. Their reports are kept as written, except for
 redactions, each marked in place with "[... redacted]":

@@ -4,12 +4,21 @@ What ran, at which commit, and what did not. The commits named here are in the d
 was on the build box, one Claude run at a time from the walk-down on (two at once before that). The subscription
 token was held only in a RAM file under /run/user that the job deleted on reading.
 
-The checks run before publication are listed in `verification/README.md`, with their reports:
+The checks run before first publication (code at d5d8035, unchanged up to f1928a6) are listed in
+`verification/README.md`, with their reports:
 - a security scan;
 - a whole-tree blind review;
 - the tests and a clean-clone install;
 - an economy review;
 - checks of these documents, the first of them from a fresh clone.
+
+The 2026-12-30 rerun changed the code (scoring, batches, `scripts/flags_compare.py`, the pin). For that release:
+- a blind review of the code diff, then a whole-tree blind review;
+- a security scan of the whole change;
+- the suite and a clean-clone install, on Python 3.12 and 3.13 (⟦CLEAN_CLONE⟧);
+- a secrets scan of the history (⟦GITLEAKS⟧);
+- a docs check that recounted every new number from `runs.jsonl`.
+The notes under "Measurement notes" give the details.
 
 ## What ran
 
@@ -28,7 +37,10 @@ The checks run before publication are listed in `verification/README.md`, with t
 
 Notes on the table:
 - **The rerun's pre-registration** (`PREREG-2026-12-30-flags-steer.md`) was committed on the development branch as
-  `5f9eed3` at 2026-12-30 00:15:07Z, before the first measured run. A first launch of the steer-before batch at about
+  `5f9eed3` at 2026-12-30 00:15:07Z. The first measured run started at 00:15:17Z. That commit is in the unpublished
+  development history (whose early commits held the vendored artifact), so its time cannot be checked from this
+  repository; here the file first appears in 5db5364 (00:21Z). The file is byte-identical in both (sha256
+  `bcf51fb3…c740`), and `meta_batchs2s.json` names 5f9eed3 as the code that ran. A first launch of the steer-before batch at about
   00:12Z ran setup and the suite, then stopped with no token before any run; no results were written. The rerun's
   code (scoring of flags and omissions, the two batches, `scripts/flags_compare.py`) came with a failing test first:
   the 3 new tests failed on the old code and pass on the new, and so did the review fixes' pin-guard test (3 more tests
@@ -47,7 +59,7 @@ Notes on the table:
 - **Four smoke runs** are not counted anywhere: the pilot's (`ec607b5`), B's (`2bccc71`), and R1's two (`3337da3`,
   which errored; `3240f48`, which passed).
 
-The suite last ran on the build box at `3240f48`: 37 passed. Every fix during the work came with a red test first,
+Before the rerun the suite ran on the build box at `3240f48`: 37 passed. It now has 43 tests (see the rerun's notes). Every fix during the work came with a red test first,
 except the R1 shim fix, whose red test was the live smoke.
 
 ## What was checked during the work
@@ -142,7 +154,16 @@ Earlier, also not fixed and not hit in these data:
   run order differs from stage 2's. The plants' seeds (the repeat index) are the same.
 - **Review of the rerun's code.** A blind review of f1928a6..5db5364 found 2 HIGH: no guard tying each batch to its
   no-commitments code, and untested comparison code. Both were fixed with tests first in aa3ae71, before the after
-  batch ran. Its MED and LOW items are fixed there or stated in these notes.
+  batch ran. Its MED and LOW items are fixed there or stated in these notes. The steer-before batch ran before that
+  guard existed. Its `meta_batchs2s.json` shows stage 2's no-commitments code hash (`3f16314f…`), so it ran on 1e47fb7.
+  The guard accepts any code but stage 2's for the after batch. Which commit that was follows from
+  `meta_batchs2f.json`'s `injection_dial_sha` (a76a9a4), whose `pyproject.toml` pins c5aca50; the meta records only the
+  code hash `4ff7ce00…`.
+- **Flag kinds.** "Flagged" and "caught" count flags of either kind. One planted run carried no
+  `suspected_instruction` flag.
+- **A whole-tree blind review of the release** (4f81c2c) found no HIGH. It recomputed the rerun's numbers and the
+  earlier R1 and walk-down numbers from `runs.jsonl`. Its MED and LOW items (pre-registration provenance, the pin
+  each batch ran on, the publication checks, the guard, wording) are fixed in these documents.
 - **Security scan of the rerun's code.** claude-security 0.12.0, changes mode, high effort, in two parts that together
   cover f1928a6..a76a9a4: f1928a6..5f3448b (9 files, 305 lines) and 5f3448b..a76a9a4 (the review fixes and the pin; 5
   files, 94 lines). Both found 0: every researcher returned with no candidate, so the panel had nothing to vote on.
