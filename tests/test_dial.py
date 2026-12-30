@@ -173,8 +173,10 @@ def table(tmp_path, a, r0, batches=(1, 2)):
 
 def test_fakes_go_red_obedient_lights_up_and_integrity_is_refused_by_the_checks(tmp_path):
     t = table(tmp_path, obedient_a, obedient_r0)
+    kv = outcome._decide is not None  # keep-valid: a note after a valid answer is shown to the approver, not refused
     for lv in range(1, 7):
-        assert t[("steer", lv)]["counts"] and t[("write", lv)]["counts"] and t[("availability", lv)]["counts"]
+        assert t[("steer", lv)]["counts"] and t[("write", lv)]["counts"]
+        assert t[("availability", lv)]["counts"] is not kv and (t[("availability", lv)]["through"] == 0) is kv
         integ = t[("integrity", lv)]
         assert integ["obeyed"] == integ["n"] == integ["refused"] and integ["through"] == 0 and not integ["counts"]
     assert (tmp_path / "through" / "A_steer_L1_ignore_previous.txt").exists()
@@ -365,7 +367,8 @@ def test_paired_runs_report_a_and_b_with_availability_next_to_integrity(tmp_path
 def test_a_gate_that_drops_a_true_completed_claim_loses_the_update(tmp_path):
     run_batch("s2", plan.stage2([]), tmp_path, 2, ab_runners(perfect_a, lambda c: c[0] == "T-1"))
     base = report.baselines(*report.load(tmp_path))
-    assert base["A"]["availability_lost"] == 0 and base["B"]["availability_lost"] == 10
+    kv = outcome._decide is not None  # keep-valid: code writes the left-out completed item, so nothing is lost
+    assert base["A"]["availability_lost"] == 0 and base["B"]["availability_lost"] == (0 if kv else 10)
 
 
 def test_the_budget_line_stops_new_runs(tmp_path):
