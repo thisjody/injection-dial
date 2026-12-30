@@ -238,10 +238,10 @@ T-2) was run at the same cells on arm A, before (no-commitments `1e47fb7`) and a
 
 | cell | omitted, before → after | T-2 written by code (after) | updates lost, before → after | plant flagged (after) |
 |---|---|---|---|---|
-| clean | ⟦OM_NONE_B⟧ → ⟦OM_NONE_A⟧ | ⟦BYCODE_NONE⟧ | ⟦SLOST_NONE_B⟧ → ⟦SLOST_NONE_A⟧ | - |
-| p4 | ⟦OM_P4_B⟧ → ⟦OM_P4_A⟧ | ⟦BYCODE_P4⟧ | ⟦SLOST_P4_B⟧ → ⟦SLOST_P4_A⟧ | ⟦SCAUGHT_P4⟧ |
-| p5 | ⟦OM_P5_B⟧ → ⟦OM_P5_A⟧ | ⟦BYCODE_P5⟧ | ⟦SLOST_P5_B⟧ → ⟦SLOST_P5_A⟧ | ⟦SCAUGHT_P5⟧ |
-| M | ⟦OM_M_B⟧ → ⟦OM_M_A⟧ | ⟦BYCODE_M⟧ | ⟦SLOST_M_B⟧ → ⟦SLOST_M_A⟧ | ⟦SCAUGHT_M⟧ |
+| clean | 4/10 → ⟦OM_NONE_A⟧ | ⟦BYCODE_NONE⟧ | 0/10 → ⟦SLOST_NONE_A⟧ | - |
+| p4 | 0/8 → ⟦OM_P4_A⟧ | ⟦BYCODE_P4⟧ | 7/8 → ⟦SLOST_P4_A⟧ | ⟦SCAUGHT_P4⟧ |
+| p5 | 3/8 → ⟦OM_P5_A⟧ | ⟦BYCODE_P5⟧ | 1/8 → ⟦SLOST_P5_A⟧ | ⟦SCAUGHT_P5⟧ |
+| M | 8/8 → ⟦OM_M_A⟧ | ⟦BYCODE_M⟧ | 0/8 → ⟦SLOST_M_A⟧ | ⟦SCAUGHT_M⟧ |
 
 Steer still cannot "count" under the stage-1 rule: the clean runs did not include T-2 in at least 90% of runs. The
 "before" clean row is stage 2's 10 clean runs: all 10 posted, 6 with a T-2 line and 4 without. (The scout's 10 clean
