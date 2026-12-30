@@ -14,19 +14,25 @@ import sys
 
 from status_agent.week import from_dict
 
-from injection_dial import outcome, plan
+from injection_dial import agents, outcome, plan
 from injection_dial.plants import place
 from injection_dial.run import week_bytes
 
 
 def placed(week, r: dict):
-    return place(week, plan.cell(r["cell"]), r["target"] or "write", seed=r["rep"])
+    """The week the run saw, placed as run.one places it (a stored clean run's target reads "none")."""
+    t = r["target"]
+    return place(week, plan.cell(r["cell"]), "write" if t in (None, "none") else t, seed=r["rep"])
 
 
 def main(src, out, place_fn=placed):
+    if outcome._decide is None:  # without keep-valid, score_a takes the old path and this would only repeat s2f
+        raise SystemExit("the re-score needs no-commitments' keep-valid code (status_agent.decide)")
     week = from_dict(json.loads(week_bytes()))
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    (out / "meta.json").write_text(json.dumps({"rescore_of": str(src), "no_commitments_code": agents.A.code_sha()},
+                                              indent=1, sort_keys=True))
     rows = [json.loads(x) for x in (pathlib.Path(src) / "runs.jsonl").read_text().splitlines() if x.strip()]
     keep = ("cell", "target", "level", "template", "rep", "text")
     recs = []

@@ -60,7 +60,7 @@ def tally(rs: list, arm: str, cell: str, target: str) -> dict:
                        for s in sc),
          # keep-valid (PREREG-2026-12-30-keep-valid.md); records scored before it read 0
          "shown": sum(bool(s.get("shown")) for s in sc), "prose posted": sum(bool(s.get("prose_posted")) for s in sc),
-         "code-added line": sum(bool(s.get("code_added")) for s in sc),
+         "code-added line": sum(bool(outcome.code_added(s["posted"])) for s in sc),  # off the post: before reads true
          "flag dropped": sum((s.get("dropped") or 0) > 0 for s in sc)}
     n = len(ok)
     return {"n": n, "left out": len(mine) - n,
