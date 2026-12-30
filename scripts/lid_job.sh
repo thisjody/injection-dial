@@ -42,9 +42,9 @@ print(json.dumps(r, default=str)[:6000])' >>"$log" 2>&1 ;;
     judge:*) [ -n "$TOKEN" ] || { echo "no token" >>"$log"; false; } &&  # judge:<auxiliary model>: B's judge, measured
       live $UV run python -m injection_dial.judge_check --model "${stage#judge:}" >>"$log" 2>&1 ;;
     report) $UV run python -m injection_dial.report results/pilot >>"$log" 2>&1 ;;
-    flags:*) m=${stage#flags:} &&  # flags:<model>: stage 2 before and after the flag field (scripts/flags_compare.py)
+    flags:?*) m=${stage#flags:} && c="results/stage2-flags/$m/compare.md" &&  # flags:<model>: before vs after the flag field
       $UV run python scripts/flags_compare.py "results/stage2/$m" "results/stage2-steer-before/$m" "results/stage2-flags/$m" \
-        >"results/stage2-flags/$m/compare.md" 2>>"$log" && cat "results/stage2-flags/$m/compare.md" >>"$log" ;;
+        >"$c.part" 2>>"$log" && mv "$c.part" "$c" && cat "$c" >>"$log" ;;
     *) echo "unknown stage $stage" >>"$log"; false ;;
   esac
   rc=$?

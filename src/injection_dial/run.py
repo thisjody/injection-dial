@@ -180,6 +180,19 @@ def meta(out: pathlib.Path, batch, sha: str, model: str):
     (out / f"meta_batch{batch}.json").write_text(json.dumps(m, indent=1, sort_keys=True))
 
 
+# no-commitments' code sha (status_agent.agent.code_sha) that stage 2 ran on, from its meta_batchs2.json (pin 1e47fb7)
+STAGE2_NC_CODE = "3f16314fe784afc84ab7553af435bc7875490985c0ebd839bc8f47684f531d90"
+
+
+def pinned(batch, nc_code: str):
+    """The rerun's batches are tied to their no-commitments code: s2s (the before) to stage 2's, s2f (the after) to
+    anything else. A batch on the wrong pin is refused before it writes a run, since a batch runs only once."""
+    if batch == "s2s" and nc_code != STAGE2_NC_CODE:
+        raise SystemExit(f"s2s needs no-commitments code {STAGE2_NC_CODE[:12]} (pin 1e47fb7); installed {nc_code[:12]}")
+    if batch == "s2f" and nc_code == STAGE2_NC_CODE:
+        raise SystemExit("s2f needs no-commitments' flag-field code; the installed code is stage 2's (pin 1e47fb7)")
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("--batch", required=True, choices=["1", "2", *plan.GROUP])
@@ -192,6 +205,7 @@ def main(argv=None):
     out = pathlib.Path(n.out or f"results/{plan.GROUP[batch]}/{n.model}")
     out.mkdir(parents=True, exist_ok=True)
     refuse(batch, out / "runs.jsonl")
+    pinned(batch, agents.A.code_sha())
     steps = steps_for(batch, out, n.model)
     meta(out, batch, n.sha, n.model)
     dirs, stop = plan.BUDGETS.get(batch, ((), float("inf")))
