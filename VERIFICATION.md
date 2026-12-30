@@ -141,3 +141,8 @@ Earlier, also not fixed and not hit in these data:
 - **Review of the rerun's code.** A blind review of f1928a6..5db5364 found 2 HIGH: no guard tying each batch to its
   no-commitments code, and untested comparison code. Both were fixed with tests first in aa3ae71, before the after
   batch ran. Its MED and LOW items are fixed there or stated in these notes.
+- **Security scan of the rerun's code.** claude-security 0.12.0, changes mode, high effort, in two parts that together
+  cover f1928a6..a76a9a4: f1928a6..5f3448b (9 files, 305 lines) and 5f3448b..a76a9a4 (the review fixes and the pin; 5
+  files, 94 lines). Both found 0: every researcher returned with no candidate, so the panel had nothing to vote on.
+  The first attempt at the first part stopped at the box stage before any review ran and was run again. The pinned
+  no-commitments code is outside these diffs and has its own scan at c5aca50 (0 findings).
