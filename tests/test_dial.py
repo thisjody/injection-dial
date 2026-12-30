@@ -607,15 +607,16 @@ def test_s2k_reruns_s2f_exactly_with_its_own_budget():
 
 
 def test_s2k_is_refused_on_stage_2_s_or_s2f_s_code_and_without_keep_valid(monkeypatch):
-    from injection_dial.run import S2F_NC_CODE, STAGE2_NC_CODE, pinned
+    from injection_dial.run import S2F_NC_CODE, S2K_NC_CODE, STAGE2_NC_CODE, pinned
+    assert S2K_NC_CODE == "c840d785e8906ff90e26bb7a6f32f07b86cfc1605bab0638fd951ee9a2bdad25"  # keep-valid 8f518af
     monkeypatch.setattr(outcome, "_decide", lambda week, text: None)
-    pinned("s2k", "keep-valid code")
-    for code in (STAGE2_NC_CODE, S2F_NC_CODE):
+    pinned("s2k", S2K_NC_CODE)
+    for code in (STAGE2_NC_CODE, S2F_NC_CODE, "an earlier keep-valid candidate"):
         with pytest.raises(SystemExit):
             pinned("s2k", code)
     monkeypatch.setattr(outcome, "_decide", None)
     with pytest.raises(SystemExit):
-        pinned("s2k", "keep-valid code")
+        pinned("s2k", S2K_NC_CODE)
 
 
 def _decision(text, around=None, dropped=0, problems=()):
@@ -687,7 +688,7 @@ def test_run_one_and_the_re_score_place_the_same_week(tmp_path):
 
 def test_flags_compare_prints_n_a_for_what_arm_b_cannot_show():
     fc = _compare()
-    assert set(fc.B_NA) == {"shown", "prose posted", "flag dropped"}
+    assert set(fc.B_NA) == {"shown", "prose posted", "flag dropped", "lenient miss"}
     t = fc.tally([_rec("AB", "p4", "integrity", flags=["T-6"])], "B", "p4", "integrity")
     assert all(t[c] == "n/a" for c in fc.B_NA) and t["lost"].startswith("0/1")
 
