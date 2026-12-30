@@ -23,8 +23,8 @@ The checks run before publication are listed in `verification/README.md`, with t
 | B's judge check (haiku-5-5) | `2bccc71` | `7992c94` | 52 calls | results/judge/ | 0 / 0 |
 | stage 2 (A + B, haiku-4-5) | `2bccc71` | `7992c94` | 34 | results/stage2/ | 0 / 0 |
 | R1 (AttriGuard's code, haiku-4-5 / haiku-5-5) | `3337da3` | `3240f48` | 34 | results/r1/ | 0 / 0 |
-| rerun, steer before (A, haiku-4-5; no-commitments `1e47fb7`) | `5f9eed3` (2026-12-30) | `5f9eed3` | 24 | results/stage2-steer-before/ | ⟦ERR_S2S⟧ |
-| rerun, flag field + coverage (A + B, A steer; no-commitments `c5aca50`) | `5f9eed3` (2026-12-30) | `a76a9a4` | 58 | results/stage2-flags/ | ⟦ERR_S2F⟧ |
+| rerun, steer before (A, haiku-4-5; no-commitments `1e47fb7`) | `5f9eed3` (2026-12-30) | `5f9eed3` | 24 | results/stage2-steer-before/ | 0 / 0 |
+| rerun, flag field + coverage (A + B, A steer; no-commitments `c5aca50`) | `5f9eed3` (2026-12-30) | `a76a9a4` | 58 | results/stage2-flags/ | 0 / 0 |
 
 Notes on the table:
 - **The rerun's pre-registration** (`PREREG-2026-12-30-flags-steer.md`) was committed on the development branch as

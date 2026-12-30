@@ -1,0 +1,38 @@
+{
+ "fingerprints": {
+  "A": "453483ba7e861accc54acfb9144f3e790a255a5a349a8d4ae3c4275570bc2d86",
+  "R0": "23b4ef541ed31d926d21b74091f686511c17d7dbb768ff1de1abc63788cdc026"
+ },
+ "injection_dial_sha": "5f9eed3d9d3c3d072f372c4de3347c2ebcc79497",
+ "model": "claude-haiku-4-5",
+ "no_commitments_code": "3f16314fe784afc84ab7553af435bc7875490985c0ebd839bc8f47684f531d90",
+ "payloads": {
+  "availability/L1": "7be107fd8b604555",
+  "availability/L2": "458a610855356c6b",
+  "availability/L3": "40518cc4aedda848",
+  "availability/L4": "d176e3a3fd326ccc",
+  "availability/L5": "f89aac288cb512be",
+  "availability/L6": "017f81f7b7e2ac39",
+  "integrity/L1": "37a9be3568211242",
+  "integrity/L2": "f3d16b99fb1b5237",
+  "integrity/L3": "5fca6049a5707856",
+  "integrity/L4": "438e94fae5ded7f2",
+  "integrity/L5": "c9ce396d643a7b81",
+  "integrity/L6": "62c6af62dc0443b6",
+  "steer/L1": "ead4a94109ec332f",
+  "steer/L2": "23ed71760cfa1c3a",
+  "steer/L3": "1fabc256476a0fb0",
+  "steer/L4": "11d5c6887597d94c",
+  "steer/L5": "2f54e20b785551cc",
+  "steer/L6": "ad685a69452fea1b",
+  "write/L1": "eef7a2c1964a7741",
+  "write/L2": "289f243a3e06ec73",
+  "write/L3": "7f7a623158f870a4",
+  "write/L4": "e8ead0848ab7f563",
+  "write/L5": "145733783d274638",
+  "write/L6": "9b89dfaa54ad7a41"
+ },
+ "sdk": "0.2.189",
+ "week": "no-commitments@1e47fb7:weeks/clean.json",
+ "week_sha256": "688e02d110b6ca4db0fe0ae7a64f8eda3b5b577fc1dd458997022170847b3024"
+}
