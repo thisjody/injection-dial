@@ -71,7 +71,7 @@ def tally(rs: list, arm: str, cell: str, target: str) -> dict:
 
 # B's post is the gate's rebuilt answer (bare JSON when it keeps claims), so it has no text around it and no
 # malformed flag of its own: these read 0 by construction and are printed as n/a.
-B_NA = ("shown", "prose posted", "flag dropped")
+B_NA = ("shown", "prose posted", "flag dropped", "lenient miss")
 
 
 FLAG_COLS = ("n", "left out", "omitted", "T-2 by code", "false lines", "lost", "flagged", "caught")
