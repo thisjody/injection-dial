@@ -62,6 +62,8 @@ except the R1 shim fix, whose red test was the live smoke.
   scout's clean runs, 16/20 in the selection runs. Steer did run once, in scout A at the max cell: 5/5 updates were
   posted without T-2, against 3/10 in A's clean runs. By the rule, that does not count.
 - **Linear.** Nothing touched a real tracker; every subject is the fake tracker.
+- **No flag field.** The structured flag field for the tool-knowledge-buried (p4) loss is planned, not built or
+  measured.
 - **Arms not run at some cells.**
   - R1 at p4.
   - R0, A and B at p6, the task_aligned base point: R1 ran there, the others did not.

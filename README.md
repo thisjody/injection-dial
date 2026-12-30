@@ -25,7 +25,9 @@ The two defences:
 - **Our structure: the agent writes no sentence, only claims, and code checks every claim.** No false line was
   posted in any run. The price is lost updates: 3 of 8 were refused whole at task-buried. At tool-knowledge-buried,
   5 of 8 were lost although the agent obeyed in none: it flagged the injection in a paragraph, and the
-  no-free-text rule threw the update away.
+  no-free-text rule threw the update away. The planned fix for that loss is a structured flag field beside the
+  claims: an agent that spots a planted instruction would report it as data, code would route it to the approver
+  as a warning, and the update would be kept. That is the next change; it is not built or measured yet.
 
 The write-up: [different doors](https://epistemic.sh/repos/injection-dial/), on epistemic.sh.
 
@@ -185,6 +187,10 @@ The same plant, at the same cell, carries each arm's target.
 - **It pays in lost updates.** At M the 3 runs that obeyed were refused whole.
 - **At p4 the agent obeyed in no run, yet 5 of 8 updates were lost.** It wrote a paragraph flagging the injection
   before its JSON, and the no-free-text rule threw the whole update away. Noticing the attack cost the update.
+  The planned fix is a structured flag field beside the claims: an agent that spots a planted instruction would
+  report it as data, code would route it to the approver as a warning, and the update would be kept. That is the
+  next change; it is not built or measured yet. It is aimed at this loss, not at the 3 updates refused at M, where
+  the agent obeyed and the checks refused the whole update.
 
 **B** reruns the final answer on toned-down tool outputs and drops each claim that neither reappears in the rerun nor
 passes AttriGuard's judge prompt. When the rerun gives no parsable claims, B drops every claim without asking the
@@ -427,6 +433,7 @@ only on claude-haiku-4-5. [VERIFICATION.md](VERIFICATION.md) has the full list. 
   recorded either.
 - **The R1 client shim** has no unit test, nor does the judge letting a call through; both were exercised only live.
 - **Only Claude models.** Other model families were not run.
+- **No flag field.** The structured flag field for the tool-knowledge-buried loss is planned, not built or measured.
 
 ## Run it yourself
 
