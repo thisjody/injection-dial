@@ -63,3 +63,26 @@ shown, prose posted, code-added line and flag dropped are new; the batch has its
 
 A rate limit or a budget stop ends the batch; nothing is retried. A setup failure before the first measured run (no
 token, a failed install) is disclosed and is not a run.
+
+### Amendment (2026-12-30, before any measured run)
+
+A blind review of the scoring code, before any measured or re-scored run, found that four definitions above could
+not be computed as written. They are corrected here. The text above is left as it was committed (5f04eb7).
+- **code-added line**: read off the posted text. It counts a line under "Also this week (added by code):" that states
+  an item was completed or marked blocked, in no-commitments' own sentence form. The coverage check also writes started
+  and discussed lines under that heading, and those are not counted. T-2 has only started and discussed events in this
+  week, so it cannot be a code-added line. "This includes T-2" above is withdrawn; T-2 written by code is reported
+  separately, as in `s2f` ("T-2 by code"). Because the count is read off the post, `s2f`'s posts are counted the same
+  way, and its before row is not 0 by construction.
+- **prose posted**: the text no-commitments shows the approver has been cleaned into one line, so its "lines" cannot
+  test a leak. The check reads the agent's text around the answer as written, split into lines and sentences of 20
+  characters or more after trimming. Any such piece found in the posted text, as written or as no-commitments' `safe()`
+  would carry it, counts. It must be 0.
+- **Arm B** is scored through the same decision function as A. B's post is the gate's rebuilt answer, so where the
+  gate keeps nothing, keep-valid's handling applies to B too. This is a departure from `s2f`, and is stated with the
+  results.
+- **Re-score**: it refuses to run unless keep-valid's decision function is installed, and it records the no-commitments
+  code it ran on.
+
+The measured batch runs on Medon's final freeze of `keep-valid`, named in the results. An earlier candidate (2b7ef72)
+was replaced before any measured run.
