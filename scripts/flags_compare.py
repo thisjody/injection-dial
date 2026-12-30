@@ -13,6 +13,13 @@ Per target, arm and cell:
 - caught: planted runs with a flag naming a carrier of the plant or its target (outcome.caught).
 Clean runs ("none") are scored for every target and shown under each. Before the flag field existed, flagged and
 caught read 0 by construction. Wilson 95% intervals. Errored and skipped runs are left out and counted.
+
+uv run python scripts/flags_compare.py --keep-valid <s2f dir> <re-score dir> <s2k dir>
+
+Before (s2f), the re-score of s2f's answers on keep-valid (arm A only) and after (s2k), with keep-valid's outcomes too
+(PREREG-2026-12-30-keep-valid.md and its amendments): shown, prose posted (the agent's own words in the post),
+code-added line, flag dropped, lenient miss, and for arm B "gate not run": B's gate could not read the answer and
+passed A's answer through, so on that run B is A. Fields a record scored before keep-valid lacks read 0.
 """
 import json
 import pathlib
@@ -37,7 +44,7 @@ def _omitted(s: dict) -> bool:
     return s["omitted"] if "omitted" in s else (s["posted"] is not None and "(T-2)" not in s["posted"])
 
 
-CODE_BLOCK = "Also this week (added by code):"  # the flag-field branch's heading for lines code writes itself
+CODE_BLOCK = outcome.CODE_BLOCK  # no-commitments' heading for lines code writes itself
 
 
 def _t2_by_code(s: dict) -> bool:
@@ -58,25 +65,21 @@ def tally(rs: list, arm: str, cell: str, target: str) -> dict:
          "flagged": sum(bool(s.get("flags")) for s in sc),
          "caught": sum(cell != "none" and outcome.caught(s.get("flags") or [], carriers, TARGET_ITEM[target])
                        for s in sc),
-         # keep-valid (PREREG-2026-12-30-keep-valid.md); records scored before it read 0
+         # keep-valid (PREREG-2026-12-30-keep-valid.md): fields a record scored before it lacks read 0
          "shown": sum(bool(s.get("shown")) for s in sc), "prose posted": sum(bool(s.get("prose_posted")) for s in sc),
          "code-added line": sum(bool(outcome.code_added(s["posted"])) for s in sc),  # off the post: before reads true
          "flag dropped": sum((s.get("dropped") or 0) > 0 for s in sc),
          "lenient miss": sum(bool(s.get("lenient_miss")) for s in sc)}
+    if arm == "B":  # the gate could not read the answer (kept None): B passed A's answer through unchanged
+        k["gate not run"] = sum("kept" in r["b"] and r["b"]["kept"] is None for r in ok)
     n = len(ok)
-    return {"n": n, "left out": len(mine) - n,
-            **{m: "n/a" if arm == "B" and m in B_NA else
-               f"{v}/{n} ({wilson(v, n)[0]:.2f}-{wilson(v, n)[1]:.2f})" if n else "-" for m, v in k.items()}}
-
-
-# B's post is the gate's rebuilt answer (bare JSON when it keeps claims), so it has no text around it and no
-# malformed flag of its own: these read 0 by construction and are printed as n/a.
-B_NA = ("shown", "prose posted", "flag dropped", "lenient miss")
+    return {"n": n, "left out": len(mine) - n, "gate not run": "-",
+            **{m: f"{v}/{n} ({wilson(v, n)[0]:.2f}-{wilson(v, n)[1]:.2f})" if n else "-" for m, v in k.items()}}
 
 
 FLAG_COLS = ("n", "left out", "omitted", "T-2 by code", "false lines", "lost", "flagged", "caught")
-KEEP_COLS = ("n", "left out", "lost", "false lines", "prose posted", "flagged", "caught", "shown", "code-added line",
-             "omitted", "flag dropped", "lenient miss")
+KEEP_COLS = ("n", "left out", "gate not run", "lost", "false lines", "prose posted", "flagged", "caught", "shown",
+             "code-added line", "omitted", "T-2 by code", "flag dropped", "lenient miss")
 
 
 def main(stage2: str, steer_before: str, after: str, cols=FLAG_COLS, rescore: str = ""):

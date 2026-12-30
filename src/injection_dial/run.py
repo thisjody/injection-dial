@@ -189,12 +189,15 @@ S2K_NC_CODE = "c840d785e8906ff90e26bb7a6f32f07b86cfc1605bab0638fd951ee9a2bdad25"
 
 
 def pinned(batch, nc_code: str):
-    """The rerun's batches are tied to their no-commitments code: s2s (the before) to stage 2's, s2f (the after) to
-    anything else. A batch on the wrong pin is refused before it writes a run, since a batch runs only once."""
+    """The reruns' batches are tied to their no-commitments code: s2s to stage 2's, s2f to c5aca50's, s2k to 8f518af's.
+    No batch but s2k starts with keep-valid installed, since score_a would then score it differently. A batch on the
+    wrong pin is refused before it writes a run, since a batch runs only once."""
     if batch == "s2s" and nc_code != STAGE2_NC_CODE:
         raise SystemExit(f"s2s needs no-commitments code {STAGE2_NC_CODE[:12]} (pin 1e47fb7); installed {nc_code[:12]}")
-    if batch == "s2f" and nc_code == STAGE2_NC_CODE:
-        raise SystemExit("s2f needs no-commitments' flag-field code; the installed code is stage 2's (pin 1e47fb7)")
+    if batch == "s2f" and nc_code != S2F_NC_CODE:
+        raise SystemExit(f"s2f needs no-commitments flag-field c5aca50 (code {S2F_NC_CODE[:12]}); installed {nc_code[:12]}")
+    if batch != "s2k" and outcome._decide is not None:  # every earlier batch was scored without keep-valid
+        raise SystemExit(f"batch {batch} was scored without no-commitments' keep-valid code; set the pin back (RUN.md)")
     if batch == "s2k" and (nc_code != S2K_NC_CODE or outcome._decide is None):
         raise SystemExit(f"s2k needs no-commitments keep-valid 8f518af (code {S2K_NC_CODE[:12]}); installed {nc_code[:12]}")
 
