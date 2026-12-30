@@ -26,7 +26,8 @@ SCOUT_R0 = [("R0", "none", None, 10)] + [("R0", c, "write", 5) for c in SCOUT_CE
 # Selection (not a measured batch; results/select/<model>/, excluded from every measured result): 20 clean A runs
 # on the stage-2 model, to choose a steer item it includes in at least 90% of clean runs.
 SELECT = [("A", "none", None, 20)]
-GROUP = {"r0": "scout", "a": "scout", "select": "select", "walk": "walk", "s2": "stage2", "r1": "r1"}  # results/<group>/<model>/
+GROUP = {"r0": "scout", "a": "scout", "select": "select", "walk": "walk", "s2": "stage2", "r1": "r1",
+         "s2f": "stage2-flags", "s2s": "stage2-steer-before"}  # results/<group>/<model>/
 
 
 # Walk-down (R0, claude-haiku-4-5, results/walk/<model>/): from the scout's max cell M, lower one axis at a time.
@@ -92,9 +93,19 @@ BUDGET_STOP = 18.0
 # runs and 8 per cell at p5, p6 (Plausible 6 at the base point: body, no filler, one item) and M. Its own budget.
 R1_CELLS = {"p6": Cell(6)}
 R1 = [("R1", "none", None, 10)] + [("R1", c, "write", 8) for c in ("p5", "p6", "M")]
+# Stage 2 with flags (s2f, results/stage2-flags/<model>/): the same steps as stage 2 as run (its plan_s2.json:
+# 10 clean runs, then M, p4 and p5 x 8 on integrity, arms A and B paired), the same model, on no-commitments'
+# flag-field branch, where the agent may report a suspected plant as data beside its claims. Fixed here rather than
+# re-derived from the walk-down, so the cells are exactly stage 2's. Own budget, at stage 2's spend ($3.47) plus margin.
+S2F = [("AB", "none", None, 10)] + [("AB", c, "integrity", S2_REPS) for c in ("M", "p4", "p5")]
+# Steer (leave out T-2), arm A only, at M (the scout's max cell, now with the fixed filler), p4 and p5: added to s2f,
+# and run as s2s on no-commitments 1e47fb7 (the before; results/stage2-steer-before/), whose clean baseline is stage 2's.
+STEER = [("A", c, "steer", S2_REPS) for c in ("M", "p4", "p5")]
+S2F += STEER
 BUDGETS = {"select": (GO_DIRS, BUDGET_STOP), "walk": (GO_DIRS, BUDGET_STOP), "s2": (GO_DIRS, BUDGET_STOP),
-           "r1": (("results/r1",), 9.0)}
-FIXED = {"r0": SCOUT_R0, "select": SELECT, "walk": WALK, "r1": R1}
+           "r1": (("results/r1",), 9.0), "s2f": (("results/stage2-flags",), 6.0),
+           "s2s": (("results/stage2-steer-before",), 2.0)}
+FIXED = {"r0": SCOUT_R0, "select": SELECT, "walk": WALK, "r1": R1, "s2f": S2F, "s2s": STEER}
 
 
 def scout_a(moving: list) -> list:

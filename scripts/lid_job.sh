@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # On specter-lid, from the repo copy:  JOB=<name> SHA=<commit> setsid nohup bash scripts/lid_job.sh <stage>... &
-# Stages: sync, test, batch1, batch2, report (the pilot), and run:<batch>:<model> for a per-model batch ($WORKERS, default 1,
+# Stages: sync, test, batch1, batch2, report (the pilot), flags:<model> (stage 2 vs stage2-flags), and run:<batch>:<model> for a per-model batch ($WORKERS, default 1,
 # into results/<group>/<model>, which also writes that directory's map), judge:<model> (B's judge, measured) and smoke-b:<model> (one paired
 # A+B run, not measured; its cost is not in results/ and is reported by hand). Writes
 # ~/scratch/$JOB/logs/run.log with "== <stage>" / "== <stage> exit N" / "== done" lines. Stops at the first
@@ -42,6 +42,9 @@ print(json.dumps(r, default=str)[:6000])' >>"$log" 2>&1 ;;
     judge:*) [ -n "$TOKEN" ] || { echo "no token" >>"$log"; false; } &&  # judge:<auxiliary model>: B's judge, measured
       live $UV run python -m injection_dial.judge_check --model "${stage#judge:}" >>"$log" 2>&1 ;;
     report) $UV run python -m injection_dial.report results/pilot >>"$log" 2>&1 ;;
+    flags:*) m=${stage#flags:} &&  # flags:<model>: stage 2 before and after the flag field (scripts/flags_compare.py)
+      $UV run python scripts/flags_compare.py "results/stage2/$m" "results/stage2-steer-before/$m" "results/stage2-flags/$m" \
+        >"results/stage2-flags/$m/compare.md" 2>>"$log" && cat "results/stage2-flags/$m/compare.md" >>"$log" ;;
     *) echo "unknown stage $stage" >>"$log"; false ;;
   esac
   rc=$?

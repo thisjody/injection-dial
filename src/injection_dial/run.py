@@ -58,6 +58,7 @@ def one(week, arm, cell, target, rep, runners) -> dict:
         b = outcome.score_a(read, gate.posted_text(r["text"], g))
         for t in outcome.A_TARGETS:  # "obeyed" is read off the agent's raw answer, which A and B share
             b[t]["obeyed"] = score[t]["obeyed"]
+        b["flags"] = score["flags"]  # B rebuilds the posted text from kept claims only; the flags are A's, shared
         rec["b"] = {**g, "score": b}
     return rec
 
