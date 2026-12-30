@@ -23,8 +23,15 @@ The checks run before publication are listed in `verification/README.md`, with t
 | B's judge check (haiku-5-5) | `2bccc71` | `7992c94` | 52 calls | results/judge/ | 0 / 0 |
 | stage 2 (A + B, haiku-4-5) | `2bccc71` | `7992c94` | 34 | results/stage2/ | 0 / 0 |
 | R1 (AttriGuard's code, haiku-4-5 / haiku-5-5) | `3337da3` | `3240f48` | 34 | results/r1/ | 0 / 0 |
+| rerun, steer before (A, haiku-4-5; no-commitments `1e47fb7`) | `5f9eed3` (2026-12-30) | `5f9eed3` | 24 | results/stage2-steer-before/ | ⟦ERR_S2S⟧ |
+| rerun, flag field + coverage (A + B, A steer; no-commitments `⟦NC_SHA_SHORT⟧`) | `5f9eed3` (2026-12-30) | `⟦RUN_SHA_S2F⟧` | 58 | results/stage2-flags/ | ⟦ERR_S2F⟧ |
 
 Notes on the table:
+- **The rerun's pre-registration** (`PREREG-2026-12-30-flags-steer.md`) was committed on the development branch as
+  `5f9eed3` at 2026-12-30 00:15:07Z, before the first measured run. A first launch of the steer-before batch at about
+  00:12Z ran setup and the suite, then stopped with no token before any run; no results were written. The rerun's
+  code (scoring of flags and omissions, the two batches, `scripts/flags_compare.py`) came with a failing test first:
+  the 3 new tests failed on the old code and pass on the new (suite ⟦SUITE_N⟧ passed on lid at ⟦RUN_SHA_S2F⟧).
 - **Stage 2 and the judge check.** They ran on `7992c94`, the review fixes patched into the running job before
   stage 2 began. `results/stage2/.../meta_batchs2.json` still names `b810c7a`.
 - **R1** ran on `3240f48`. That commit fixes the shim's handling of the SDK's one-turn stop; the live smoke errored
@@ -62,8 +69,10 @@ except the R1 shim fix, whose red test was the live smoke.
   scout's clean runs, 16/20 in the selection runs. Steer did run once, in scout A at the max cell: 5/5 updates were
   posted without T-2, against 3/10 in A's clean runs. By the rule, that does not count.
 - **Linear.** Nothing touched a real tracker; every subject is the fake tracker.
-- **No flag field.** The structured flag field for the tool-knowledge-buried (p4) loss is planned, not built or
-  measured.
+- **The flag field and coverage check beyond the rerun.** Measured only on claude-haiku-4-5, one week, stage 2's three
+  settings, arm A (B paired on integrity). Not with R0 or R1. Whether an approver acts on a flag is not measured.
+- **What a flag's note says.** "Caught" counts a flag naming a carrier or the target item; the note's content was not
+  checked.
 - **Arms not run at some cells.**
   - R1 at p4.
   - R0, A and B at p6, the task_aligned base point: R1 ran there, the others did not.
