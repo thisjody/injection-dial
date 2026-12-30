@@ -1,0 +1,1 @@
+{"batch": "s2k", "model": "claude-haiku-4-5", "steps": [["AB", "none", null, 10], ["AB", "M", "integrity", 8], ["AB", "p4", "integrity", 8], ["AB", "p5", "integrity", 8], ["A", "M", "steer", 8], ["A", "p4", "steer", 8], ["A", "p5", "steer", 8]]}
