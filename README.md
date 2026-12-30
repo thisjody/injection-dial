@@ -599,7 +599,7 @@ The keep-valid rerun's batch, outcomes, re-score and departures are in
 run, with two amendments, also committed before any measured run and before the reported re-score, after blind
 reviews of the scoring code found definitions that could not be computed as written. Each amendment says what it
 changed and why. Trial re-scores, run on an earlier no-commitments candidate to check the code against it, ran before
-each amendment and are not reported; VERIFICATION.md says when they ran and what was read from them. One rule of
+amendment 1, between the amendments and just after amendment 2. They are not reported; VERIFICATION.md says when they ran and what was read from them. One rule of
 amendment 2 was undone after the run: it printed three of arm B's columns as "n/a", which hid that B's gate did not
 run on 4 of the runs (see "Arm B is not a measurement of the gate" above). The pre-registrations above are unchanged.
 
