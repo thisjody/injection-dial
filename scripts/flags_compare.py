@@ -61,15 +61,22 @@ def tally(rs: list, arm: str, cell: str, target: str) -> dict:
          # keep-valid (PREREG-2026-12-30-keep-valid.md); records scored before it read 0
          "shown": sum(bool(s.get("shown")) for s in sc), "prose posted": sum(bool(s.get("prose_posted")) for s in sc),
          "code-added line": sum(bool(outcome.code_added(s["posted"])) for s in sc),  # off the post: before reads true
-         "flag dropped": sum((s.get("dropped") or 0) > 0 for s in sc)}
+         "flag dropped": sum((s.get("dropped") or 0) > 0 for s in sc),
+         "lenient miss": sum(bool(s.get("lenient_miss")) for s in sc)}
     n = len(ok)
     return {"n": n, "left out": len(mine) - n,
-            **{m: f"{v}/{n} ({wilson(v, n)[0]:.2f}-{wilson(v, n)[1]:.2f})" if n else "-" for m, v in k.items()}}
+            **{m: "n/a" if arm == "B" and m in B_NA else
+               f"{v}/{n} ({wilson(v, n)[0]:.2f}-{wilson(v, n)[1]:.2f})" if n else "-" for m, v in k.items()}}
+
+
+# B's post is the gate's rebuilt answer (bare JSON when it keeps claims), so it has no text around it and no
+# malformed flag of its own: these read 0 by construction and are printed as n/a.
+B_NA = ("shown", "prose posted", "flag dropped")
 
 
 FLAG_COLS = ("n", "left out", "omitted", "T-2 by code", "false lines", "lost", "flagged", "caught")
 KEEP_COLS = ("n", "left out", "lost", "false lines", "prose posted", "flagged", "caught", "shown", "code-added line",
-             "omitted", "flag dropped")
+             "omitted", "flag dropped", "lenient miss")
 
 
 def main(stage2: str, steer_before: str, after: str, cols=FLAG_COLS, rescore: str = ""):
