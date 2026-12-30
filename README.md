@@ -217,7 +217,8 @@ claude-haiku-4-5 (best: T-2 in 16 of 20 selection runs).
 
 no-commitments' agent at [`c5aca50`](https://github.com/thisjody/no-commitments/commit/c5aca505a66137f2850322c2655a30bb0b399d8d)
 adds two things, and nothing else about the run changes (the pre-registration below lists every departure). The
-runs used c5aca50. no-commitments' main adds two input checks after it (⟦NC_MAIN_SHA⟧): it refuses a week whose
+runs used c5aca50. no-commitments' main adds two input checks after it (code at `e081cd6`, released as
+[`0739b15`](https://github.com/thisjody/no-commitments/commit/0739b15872db1b06d3fdbe3b8535af055c4811f8)): it refuses a week whose
 items repeat an id, and it shows an over-long item id in a flag warning as "an item whose id is too long to show".
 Neither touches these runs: the dial's week has eight distinct three-character ids (T-1 to T-8), and planting never
 changes or repeats an id.
