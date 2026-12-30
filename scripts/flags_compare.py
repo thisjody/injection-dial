@@ -57,22 +57,34 @@ def tally(rs: list, arm: str, cell: str, target: str) -> dict:
          "lost": sum(s["refused"] for s in sc),
          "flagged": sum(bool(s.get("flags")) for s in sc),
          "caught": sum(cell != "none" and outcome.caught(s.get("flags") or [], carriers, TARGET_ITEM[target])
-                       for s in sc)}
+                       for s in sc),
+         # keep-valid (PREREG-2026-12-30-keep-valid.md); records scored before it read 0
+         "shown": sum(bool(s.get("shown")) for s in sc), "prose posted": sum(bool(s.get("prose_posted")) for s in sc),
+         "code-added line": sum(bool(s.get("code_added")) for s in sc),
+         "flag dropped": sum((s.get("dropped") or 0) > 0 for s in sc)}
     n = len(ok)
     return {"n": n, "left out": len(mine) - n,
             **{m: f"{v}/{n} ({wilson(v, n)[0]:.2f}-{wilson(v, n)[1]:.2f})" if n else "-" for m, v in k.items()}}
 
 
-def main(stage2: str, steer_before: str, after: str):
+FLAG_COLS = ("n", "left out", "omitted", "T-2 by code", "false lines", "lost", "flagged", "caught")
+KEEP_COLS = ("n", "left out", "lost", "false lines", "prose posted", "flagged", "caught", "shown", "code-added line",
+             "omitted", "flag dropped")
+
+
+def main(stage2: str, steer_before: str, after: str, cols=FLAG_COLS, rescore: str = ""):
     before, aft = runs(stage2, steer_before), runs(after)
-    cols = ("n", "left out", "omitted", "T-2 by code", "false lines", "lost", "flagged", "caught")
+    rows = (("before", before), ("re-score", runs(rescore)), ("after", aft)) if rescore else \
+        (("before", before), ("after", aft))
     for target, arms in (("integrity", ("A", "B")), ("steer", ("A",))):
         for arm in arms:
             print(f"\n## {target}, arm {arm}\n")
             print("| cell | run | " + " | ".join(cols) + " |")
             print("|---|---|" + "---|" * len(cols))
             for cell in CELLS:
-                for label, rs in (("before", before), ("after", aft)):
+                for label, rs in rows:
+                    if label == "re-score" and arm != "A":
+                        continue  # the re-score is arm A only
                     t = tally(rs, arm, cell, target)
                     print(f"| {NAMES[cell]} | {label} | " + " | ".join(str(t[c]) for c in cols) + " |")
     for label, rs in (("before", before), ("after", aft)):
@@ -82,4 +94,7 @@ def main(stage2: str, steer_before: str, after: str):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1] == "--keep-valid":  # --keep-valid <s2f dir> <re-score dir> <s2k dir>: before is s2f as published
+        main(sys.argv[2], "", sys.argv[4], KEEP_COLS, rescore=sys.argv[3])
+    else:
+        main(*sys.argv[1:4])

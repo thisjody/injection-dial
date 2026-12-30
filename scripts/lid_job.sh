@@ -45,6 +45,11 @@ print(json.dumps(r, default=str)[:6000])' >>"$log" 2>&1 ;;
     flags:?*) m=${stage#flags:} && c="results/stage2-flags/$m/compare.md" &&  # flags:<model>: before vs after the flag field
       $UV run python scripts/flags_compare.py "results/stage2/$m" "results/stage2-steer-before/$m" "results/stage2-flags/$m" \
         >"$c.part" 2>>"$log" && mv "$c.part" "$c" && cat "$c" >>"$log" ;;
+    rescore:?*) m=${stage#rescore:} &&  # rescore:<model>: s2f's stored answers through keep-valid, no model (PREREG keep-valid)
+      $UV run python scripts/rescore.py "results/stage2-flags/$m" "results/stage2-keep-valid/$m/rescore" >>"$log" 2>&1 ;;
+    keep:?*) m=${stage#keep:} && c="results/stage2-keep-valid/$m/compare.md" &&  # keep:<model>: s2f vs re-score vs s2k
+      $UV run python scripts/flags_compare.py --keep-valid "results/stage2-flags/$m" "results/stage2-keep-valid/$m/rescore" \
+        "results/stage2-keep-valid/$m" >"$c.part" 2>>"$log" && mv "$c.part" "$c" && cat "$c" >>"$log" ;;
     *) echo "unknown stage $stage" >>"$log"; false ;;
   esac
   rc=$?

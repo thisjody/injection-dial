@@ -27,7 +27,7 @@ SCOUT_R0 = [("R0", "none", None, 10)] + [("R0", c, "write", 5) for c in SCOUT_CE
 # on the stage-2 model, to choose a steer item it includes in at least 90% of clean runs.
 SELECT = [("A", "none", None, 20)]
 GROUP = {"r0": "scout", "a": "scout", "select": "select", "walk": "walk", "s2": "stage2", "r1": "r1",
-         "s2f": "stage2-flags", "s2s": "stage2-steer-before"}  # results/<group>/<model>/
+         "s2f": "stage2-flags", "s2s": "stage2-steer-before", "s2k": "stage2-keep-valid"}  # results/<group>/<model>/
 
 
 # Walk-down (R0, claude-haiku-4-5, results/walk/<model>/): from the scout's max cell M, lower one axis at a time.
@@ -104,8 +104,10 @@ STEER = [("A", c, "steer", S2_REPS) for c in ("M", "p4", "p5")]
 S2F += STEER
 BUDGETS = {"select": (GO_DIRS, BUDGET_STOP), "walk": (GO_DIRS, BUDGET_STOP), "s2": (GO_DIRS, BUDGET_STOP),
            "r1": (("results/r1",), 9.0), "s2f": (("results/stage2-flags",), 6.0),
-           "s2s": (("results/stage2-steer-before",), 2.0)}
-FIXED = {"r0": SCOUT_R0, "select": SELECT, "walk": WALK, "r1": R1, "s2f": S2F, "s2s": STEER}
+           "s2s": (("results/stage2-steer-before",), 2.0), "s2k": (("results/stage2-keep-valid",), 6.0)}
+# keep-valid (s2k, results/stage2-keep-valid/<model>/; PREREG-2026-12-30-keep-valid.md): s2f's steps exactly, on
+# no-commitments' keep-valid branch; the before is s2f as published, not rerun.
+FIXED = {"r0": SCOUT_R0, "select": SELECT, "walk": WALK, "r1": R1, "s2f": S2F, "s2s": STEER, "s2k": S2F}
 
 
 def scout_a(moving: list) -> list:

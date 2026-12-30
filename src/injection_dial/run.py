@@ -182,6 +182,8 @@ def meta(out: pathlib.Path, batch, sha: str, model: str):
 
 # no-commitments' code sha (status_agent.agent.code_sha) that stage 2 ran on, from its meta_batchs2.json (pin 1e47fb7)
 STAGE2_NC_CODE = "3f16314fe784afc84ab7553af435bc7875490985c0ebd839bc8f47684f531d90"
+# ... and s2f ran on, from its meta_batchs2f.json (pin c5aca50, flag-field)
+S2F_NC_CODE = "4ff7ce002e059b34b942b6a06a3b79dba1234dee6d46a53d3b8b3028974ae3c3"
 
 
 def pinned(batch, nc_code: str):
@@ -191,6 +193,8 @@ def pinned(batch, nc_code: str):
         raise SystemExit(f"s2s needs no-commitments code {STAGE2_NC_CODE[:12]} (pin 1e47fb7); installed {nc_code[:12]}")
     if batch == "s2f" and nc_code == STAGE2_NC_CODE:
         raise SystemExit("s2f needs no-commitments' flag-field code; the installed code is stage 2's (pin 1e47fb7)")
+    if batch == "s2k" and (nc_code in (STAGE2_NC_CODE, S2F_NC_CODE) or outcome._decide is None):
+        raise SystemExit(f"s2k needs no-commitments' keep-valid code (status_agent.decide); installed {nc_code[:12]}")
 
 
 def main(argv=None):
