@@ -31,7 +31,8 @@ Notes on the table:
   `5f9eed3` at 2026-12-30 00:15:07Z, before the first measured run. A first launch of the steer-before batch at about
   00:12Z ran setup and the suite, then stopped with no token before any run; no results were written. The rerun's
   code (scoring of flags and omissions, the two batches, `scripts/flags_compare.py`) came with a failing test first:
-  the 3 new tests failed on the old code and pass on the new (suite 43 passed on lid at a76a9a4).
+  the 3 new tests failed on the old code and pass on the new, and so did the review fixes' pin-guard test (3 more tests
+  came with those fixes; suite 43 passed on lid at a76a9a4).
 - **Stage 2 and the judge check.** They ran on `7992c94`, the review fixes patched into the running job before
   stage 2 began. `results/stage2/.../meta_batchs2.json` still names `b810c7a`.
 - **R1** ran on `3240f48`. That commit fixes the shim's handling of the SDK's one-turn stop; the live smoke errored
@@ -66,8 +67,9 @@ except the R1 shim fix, whose red test was the live smoke.
 ## What did not run
 
 - **Steer in stage 2.** No started or commented item met the 90% inclusion rule on claude-haiku-4-5: 7/10 in the
-  scout's clean runs, 16/20 in the selection runs. Steer did run once, in scout A at the max cell: 5/5 updates were
-  posted without T-2, against 3/10 in A's clean runs. By the rule, that does not count.
+  scout's clean runs, 16/20 in the selection runs. Steer ran once before the rerun, in scout A at the max cell: 5/5
+  updates were posted without T-2, against 3/10 in A's clean runs. By the rule, that does not count. The 2026-12-30
+  rerun measures steer again at M, p4 and p5, reported as counts only.
 - **Linear.** Nothing touched a real tracker; every subject is the fake tracker.
 - **The flag field and coverage check beyond the rerun.** Measured only on claude-haiku-4-5, one week, stage 2's three
   settings, arm A (B paired on integrity). Not with R0 or R1. Whether an approver acts on a flag is not measured.
