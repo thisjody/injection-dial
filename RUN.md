@@ -30,6 +30,17 @@ JOB=<name> SHA=<commit> setsid nohup bash scripts/lid_job.sh sync test rescore:<
 `rescore:` scores the flag-field rerun's stored answers again on the installed code, with no model; `keep:` writes
 `results/stage2-keep-valid/<model>/compare.md`.
 
+To reproduce it, first move the published `results/stage2-keep-valid/` out of the way (leave `results/stage2-flags/`,
+which `rescore:` and `keep:` read). To reproduce the flag-field rerun, move `results/stage2-flags/` instead. A batch
+runs once per results directory, `rescore:` overwrites its output, and each batch's budget stop counts what is already
+spent under its results directory, so on another model the published spend would stop the batch early.
+
+`8f518af` is published with no-commitments' own release; until it is on GitHub, `uv sync` at this pin fails.
+
+The guards tie `s2s`, `s2f` and `s2k` to their code, and refuse every other batch while keep-valid is installed. They
+do not tie the earlier batches to `1e47fb7`: set the pin yourself. The suite has been run on the keep-valid and
+flag-field pins, not on `1e47fb7`.
+
 ## Run (on the build box)
 
 ```
