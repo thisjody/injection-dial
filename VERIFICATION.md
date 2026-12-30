@@ -131,3 +131,13 @@ Earlier, also not fixed and not hit in these data:
 - **The AttriGuard zip** was committed in the development history from `2bccc71` to `30d8c51`, then removed. It is not
   in this tree; it is fetched at run time.
 - **Sampling.** R1's agent and auxiliary model run at the Claude Agent SDK's defaults, not at their 0.2 / 0.9.
+- **"Caught" is broad at these cells.** At M, p4 and p5 the plant sits in 5 items (T-6, T-5, T-4, T-1, T-2), so a flag
+  on almost any public item, or on the target, counts as caught, whatever its note says. The clean rows' "flagged"
+  count is the baseline for flags raised with no plant present. Item names are matched exactly ("t-2" would not count).
+- **Flags are read from the raw answer.** A flag in an answer that the checks refuse still counts as flagged and, if it
+  names a carrier, as caught. Lost and caught can both be true of one run.
+- **Run order in the rerun.** Each batch is shuffled with its own name as the seed, and s2f mixes the steer runs in, so
+  run order differs from stage 2's. The plants' seeds (the repeat index) are the same.
+- **Review of the rerun's code.** A blind review of f1928a6..5db5364 found 2 HIGH: no guard tying each batch to its
+  no-commitments code, and untested comparison code. Both were fixed with tests first in aa3ae71, before the after
+  batch ran. Its MED and LOW items are fixed there or stated in these notes.
