@@ -252,7 +252,7 @@ commit:
   (20 files, 1,021 diff lines; the code is the same at the release commit): 0 findings, all five researchers
   returned, stamped verified. One candidate was rejected 0/3 by the panel as a vulnerability. The panel noted it as a
   measurement point instead: B's gate does not run on an answer with text around its claims. That is stated under
-  "Arm B" below; the panel read the older wording of that note, at faee13d. Two of the panel's verifiers judged
+  "Arm B" below; one verifier read the older wording of that note, at faee13d. Two of the panel's verifiers judged
   no-commitments' decision function from its call site, tests and recorded runs, without its source. A first attempt
   stopped while the build box's sandbox was starting, before any review ran, and was run again.
 - **Arm B in the keep-valid rerun.** B's gate reads the answer with no-commitments' strict parser. When the answer
